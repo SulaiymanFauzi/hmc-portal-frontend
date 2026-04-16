@@ -1,0 +1,283 @@
+<!-- ============================================================
+     HMC TRAINING APPLICATION — STEP 3: DOCUMENTS & SUBMIT
+     Power Pages Custom HTML · Paste into web page "HTML" tab
+
+     Adaptive document list — reads hmc_fieldExperience from
+     sessionStorage and shows/hides document groups accordingly.
+     ============================================================ -->
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMC Training Application – Step 3</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+<script>
+    // System Configuration injected purely via Power Pages Site Settings.
+    // Client can modify these without touching the code.
+    window.HMC_Config = {
+      FlowA: "{{ settings['HMC/FlowA_GUID'] }}",
+      FlowB: "{{ settings['HMC/FlowB_GUID'] }}",
+      FlowC: "{{ settings['HMC/FlowC_GUID'] }}",
+      MaxFileMB: parseInt("{{ settings['HMC/MaxFileUploadMB'] | default: 3 }}", 10),
+      AllowedExt: "{{ settings['HMC/AllowedExtensions'] | default: 'pdf,jpg,jpeg,png' }}"
+    };
+</script>
+
+<div id="hmc-app-wrapper">
+
+    <!-- ═══ Brand Header ═══ -->
+    <div class="hmc-brand-bar">
+        <div class="hmc-brand-content">
+            <div class="hmc-brand-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Training Application
+            </div>
+            <h2>HMC Training Application</h2>
+            <p>Complete your application in 3 simple steps.</p>
+        </div>
+    </div>
+
+    <!-- ═══ Step Progress ═══ -->
+    <div class="hmc-stepper">
+        <div class="hmc-stepper-inner">
+            <div class="hmc-step done" id="step1">
+                <div class="hmc-step-circle">✓</div>
+                <span class="hmc-step-label">Personal Info</span>
+            </div>
+            <div class="hmc-step done" id="step2">
+                <div class="hmc-step-circle">✓</div>
+                <span class="hmc-step-label">Professional Details</span>
+            </div>
+            <div class="hmc-step active" id="step3">
+                <div class="hmc-step-circle">3</div>
+                <span class="hmc-step-label">Documents &amp; Submit</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ MAIN FORM ═══ -->
+    <div class="hmc-main-content" id="formContent">
+
+        <!-- Back navigation -->
+        <div class="hmc-nav-bar" style="margin-bottom: 16px; margin-top: 0;">
+            <button class="hmc-btn-back" id="btnBack3" onclick="goBack()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Back to Professional Details
+            </button>
+        </div>
+
+        <!-- Document Uploads Header -->
+        <div style="padding: 8px 0 20px;">
+            <h3 style="font-size:20px; font-weight:700; color:var(--hmc-text); margin:0 0 4px; font-family:inherit;">Document Uploads</h3>
+            <p style="font-size:14px; color:var(--hmc-text-secondary); margin:0 0 10px; line-height:1.5;">Upload the required documents below. Max file size: 3 MB per file (PDF, JPG, or PNG).</p>
+            <!-- Populated by JS with applicant type tag -->
+            <div id="applicantTypeBanner"></div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             GROUP 1: IDENTITY & PERSONAL
+             ══════════════════════════════════════ -->
+        <div class="hmc-upload-group" id="group-identity">
+            <div class="hmc-upload-group-header">
+                <span class="hmc-upload-group-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--hmc-navy)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="7" y1="13" x2="11" y2="13"></line><line x1="7" y1="17" x2="17" y2="17"></line></svg></span>
+                <span class="hmc-upload-group-title">Identity &amp; Personal</span>
+                <div class="hmc-upload-group-divider"></div>
+            </div>
+            <div class="hmc-upload-group-blocks">
+
+                <!-- Passport -->
+                <div class="file-upload-block" id="block-passport">
+                    <div class="field-desc"><strong class="field-num">Passport</strong> <span class="required-badge">Required</span><br>A clear copy of your passport's bio page.</div>
+                    <label for="passportInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="passportInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="passportFileList" class="file-list"></div>
+                </div>
+
+                <!-- Personal Photo -->
+                <div class="file-upload-block" id="block-personalPhoto">
+                    <div class="field-desc"><strong class="field-num">Personal Photo</strong> <span class="required-badge">Required</span><br>1 personal coloured photo with a white background.</div>
+                    <label for="personalPhotoInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="personalPhotoInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="personalPhotoFileList" class="file-list"></div>
+                </div>
+
+                <!-- Resident Permit -->
+                <div class="file-upload-block" id="block-residentPermit">
+                    <div class="field-desc"><strong class="field-num">Resident Permit</strong> <span class="optional-badge">If Applicable</span><br>Copy of your Qatar Resident Permit, if you reside in Qatar.</div>
+                    <label for="residentPermitInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="residentPermitInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="residentPermitFileList" class="file-list"></div>
+                </div>
+
+                <!-- QID Copy -->
+                <div class="file-upload-block" id="block-qid">
+                    <div class="field-desc"><strong class="field-num">Qatar ID (QID) Copy</strong> <span class="optional-badge">If Applicable</span><br>Copy of your Qatar ID card, if applicable.</div>
+                    <label for="qidInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="qidInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="qidFileList" class="file-list"></div>
+                </div>
+
+                <!-- Mother's QID -->
+                <div class="file-upload-block" id="block-mothersQid">
+                    <div class="field-desc"><strong class="field-num">Mother's QID</strong> <span class="optional-badge">If Applicable</span><br>For sons and daughters of Qatari National Mothers only.</div>
+                    <label for="mothersQidInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="mothersQidInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="mothersQidFileList" class="file-list"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             GROUP 2: ACADEMIC DOCUMENTS
+             ══════════════════════════════════════ -->
+        <div class="hmc-upload-group" id="group-academic">
+            <div class="hmc-upload-group-header">
+                <span class="hmc-upload-group-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--hmc-navy)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 10 3 12 0v-5"></path></svg></span>
+                <span class="hmc-upload-group-title">Academic Documents</span>
+                <div class="hmc-upload-group-divider"></div>
+            </div>
+            <div class="hmc-upload-group-blocks">
+
+                <!-- University Certificate / Proof of Enrolment (label set by JS) -->
+                <div class="file-upload-block" id="block-universityCertificate">
+                    <div class="field-desc">
+                        <strong class="field-num" id="univCertLabel">University Certificate</strong>
+                        <span class="required-badge">Required</span><br>
+                        <span id="univCertDesc">Copy of your university certificate or degree.</span>
+                    </div>
+                    <label for="universityCertificateInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="universityCertificateInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="universityCertificateFileList" class="file-list"></div>
+                </div>
+
+                <!-- University Letter (Students only — hidden for others by JS) -->
+                <div class="file-upload-block" id="block-universityLetter">
+                    <div class="field-desc"><strong class="field-num">University Letter</strong> <span class="required-badge">Required</span><br>Official letter from your university confirming your enrolment and need for training placement.</div>
+                    <label for="universityLetterInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="universityLetterInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="universityLetterFileList" class="file-list"></div>
+                </div>
+
+                <!-- Transcript (Students & Fresh Graduates only — hidden for Professional by JS) -->
+                <div class="file-upload-block" id="block-transcript">
+                    <div class="field-desc"><strong class="field-num">Academic Transcript</strong> <span class="optional-badge">If Applicable</span><br>Your official academic transcript, if applicable for your field.</div>
+                    <label for="transcriptInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="transcriptInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="transcriptFileList" class="file-list"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             GROUP 3: PROFESSIONAL & CLINICAL
+             ══════════════════════════════════════ -->
+        <div class="hmc-upload-group" id="group-professional">
+            <div class="hmc-upload-group-header">
+                <span class="hmc-upload-group-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--hmc-navy)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span>
+                <span class="hmc-upload-group-title">Professional &amp; Clinical Credentials</span>
+                <div class="hmc-upload-group-divider"></div>
+            </div>
+            <div class="hmc-upload-group-blocks">
+
+                <!-- QCHP Approval -->
+                <div class="file-upload-block" id="block-qchpApproval">
+                    <div class="field-desc"><strong class="field-num">QCHP Approval</strong> <span class="optional-badge">If Applicable</span><br>Qatar Council for Healthcare Practitioners approval, required for clinical field applicants.</div>
+                    <label for="qchpApprovalInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="qchpApprovalInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="qchpApprovalFileList" class="file-list"></div>
+                </div>
+
+                <!-- Practice License (Fresh Graduates & Professionals only — hidden for Students by JS) -->
+                <div class="file-upload-block" id="block-practiceLicense">
+                    <div class="field-desc"><strong class="field-num">Practice License</strong> <span class="optional-badge">If Applicable</span><br>Copy of home country practice license and/or SCH license, if applicable.</div>
+                    <label for="practiceLicenseInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="practiceLicenseInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="practiceLicenseFileList" class="file-list"></div>
+                </div>
+
+                <!-- Health Card -->
+                <div class="file-upload-block" id="block-healthCard">
+                    <div class="field-desc"><strong class="field-num">Health Card</strong> <span class="optional-badge">If Applicable</span><br>A copy of your Health Card, if applicable for clinical applicants.</div>
+                    <label for="healthCardInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="healthCardInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="healthCardFileList" class="file-list"></div>
+                </div>
+
+                <!-- CV / Resume -->
+                <div class="file-upload-block" id="block-cv">
+                    <div class="field-desc"><strong class="field-num">CV / Resume</strong> <span class="optional-badge">If Available</span><br>Your current Curriculum Vitae or Resume.</div>
+                    <label for="cvInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="cvInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="cvFileList" class="file-list"></div>
+                </div>
+
+                <!-- Experience Letters -->
+                <div class="file-upload-block" id="block-experienceLetters">
+                    <div class="field-desc"><strong class="field-num">Experience Letters</strong> <span class="optional-badge">If Available</span><br>Previous employment, internship, or training experience letters.</div>
+                    <label for="experienceLettersInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="experienceLettersInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="experienceLettersFileList" class="file-list"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             GROUP 4: REQUIRED FORMS
+             ══════════════════════════════════════ -->
+        <div class="hmc-upload-group" id="group-forms">
+            <div class="hmc-upload-group-header">
+                <span class="hmc-upload-group-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--hmc-navy)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span>
+                <span class="hmc-upload-group-title">Required Forms</span>
+                <div class="hmc-upload-group-divider"></div>
+            </div>
+            <div class="hmc-upload-group-blocks">
+
+                <!-- Medical Fitness Form -->
+                <div class="file-upload-block" id="block-medicalFitness">
+                    <div class="field-desc">
+                        <strong class="field-num">Medical Fitness Form</strong> <span class="required-badge">Required</span>
+                        <a href="/medical-fitness-form.pdf" download class="download-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Download Form</a>
+                        <br>Download, complete, and re-upload the signed Medical Fitness Form.
+                    </div>
+                    <label for="medicalFitnessInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="medicalFitnessInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="medicalFitnessFileList" class="file-list"></div>
+                </div>
+
+                <!-- NDA Form -->
+                <div class="file-upload-block" id="block-ndaForm">
+                    <div class="field-desc">
+                        <strong class="field-num">NDA Form (Non-Disclosure Agreement)</strong> <span class="required-badge">Required</span>
+                        <a href="/nda-form.pdf" download class="download-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Download NDA</a>
+                        <br>Download, sign, and re-upload the Non-Disclosure Agreement.
+                    </div>
+                    <label for="ndaFormInput" class="custom-file-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload</label>
+                    <input type="file" id="ndaFormInput" class="custom-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                    <div id="ndaFormFileList" class="file-list"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <button id="submitBtn">Submit Application</button>
+
+    </div>
+
+    <!-- ═══ SUCCESS SCREEN (Removed, redirects to standalone page) ═══ -->
+
+    <!-- ═══ PROGRESS MODAL ═══ -->
+    <div class="hmc-modal-overlay" id="progressModal">
+        <div class="hmc-modal-card">
+            <h3>Submitting Your Application</h3>
+            <p class="hmc-modal-subtitle">Your documents are being securely uploaded.</p>
+            <div class="hmc-warning-text">⚠️ Please do not close or refresh this page</div>
+            <ul class="hmc-progress-list" id="progressList"></ul>
+        </div>
+    </div>
+
+</div>

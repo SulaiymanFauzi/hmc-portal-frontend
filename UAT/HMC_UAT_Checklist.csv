@@ -1,0 +1,12 @@
+Test ID,Category,Scenario Description,Test Data Needed,Expected Result,Status (Pass/Fail),Tester Notes
+UAT-01,Application Process,Try to go to Step 2 without filling in the asterisks fields,None,The website stops you and shows red text asking for missing info,,
+UAT-02,Application Process,Fill out Step 1 correctly and go to Step 2,"Name: John Doe, Email: (Use your REAL email to test notifications!)",The website successfully moves to Step 2,,
+UAT-03,Application Process,Try to go to Step 3 without filling in required professional details,None,The website stops you and asks for missing details,,
+UAT-04,Application Process,Fill out Step 2 and proceed to Step 3,"Profession: Teacher, Years: 5",The website moves to Step 3 (Documents Upload),,
+UAT-05,Document Uploads,Try to upload a file type that is not allowed (like a .exe program),"File: Any file ending in .exe or .txt",An error message appears saying the file type is not supported,,
+UAT-06,Document Uploads,Upload correct documents and click Submit,"Files: Any random PDF or picture on your computer",A loading screen appears. Then the page goes to a Completion Page with a 'Reference Code',,
+UAT-07,Submission Tracking,Test the 'Copy to Clipboard' button on Reference Code,None,Clicking the button copies the code.,,
+UAT-08,Submission Tracking,Use the Status Lookup tool on the Home Page,"Reference Code: (Paste from UAT-06)",The website tells you that your application has been received/submitted,,
+UAT-09,Notifications,Verify Applicant Confirmation Email,"Your Email Inbox",You receive an email confirming submission that includes your exact Reference Code,,
+UAT-10,Notifications,Verify HR Manager Alert Email,"HR Inbox (or Test Email Inbox)",The HR inbox receives an alert with your Name and Reference Code,,
+UAT-11,Backend Verification,Check SharePoint for data and files,"Reference Code: (From UAT-06)",Record exists in 'HMC_Applications_TEST'. Subfolder exists in 'Applicant Documents' containing files,,

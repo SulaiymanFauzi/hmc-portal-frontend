@@ -1,0 +1,153 @@
+:root {
+        --hmc-navy: #00205B;
+        --hmc-teal: #007A87;
+        --hmc-bg: #F4F7FA;
+        --hmc-card: #FFFFFF;
+        --hmc-text: #1A1D2E;
+        --hmc-text-secondary: #64748B;
+        --hmc-text-muted: #94A3B8;
+        --hmc-shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+        --hmc-radius-lg: 16px;
+        --hmc-transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    #hmc-confirm-wrapper {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: var(--hmc-bg);
+        padding: 0; margin: -8px -15px; min-height: 100vh;
+        display: flex; flex-direction: column;
+    }
+
+    #hmc-confirm-wrapper *, #hmc-confirm-wrapper *::before, #hmc-confirm-wrapper *::after { box-sizing: border-box; }
+
+    /* ── Brand Header Bar ── */
+    #hmc-confirm-wrapper .hmc-brand-bar {
+        background: linear-gradient(135deg, #00205B 0%, #0A3A7A 50%, #005F6B 100%) !important;
+        padding: 36px 40px 32px !important;
+        position: relative !important; overflow: hidden !important;
+    }
+
+    #hmc-confirm-wrapper .hmc-brand-bar::before {
+        content: ''; position: absolute; top: -50%; right: -10%;
+        width: 400px; height: 400px;
+        background: radial-gradient(circle, rgba(0,122,135,.2) 0%, transparent 70%); border-radius: 50%;
+    }
+
+    .hmc-brand-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+
+    #hmc-confirm-wrapper .hmc-brand-bar h2 {
+        color: #ffffff !important; font-size: 28px !important; font-weight: 800 !important;
+        margin: 0 0 6px !important; text-shadow: none !important; letter-spacing: -.3px;
+    }
+    #hmc-confirm-wrapper .hmc-brand-bar p {
+        color: rgba(255,255,255,.75) !important; font-size: 15px !important;
+        margin: 0 !important; font-weight: 400; line-height: 1.6;
+    }
+
+    /* ── Main Content Area ── */
+    .hmc-main-content { max-width: 900px; margin: 0 auto; padding: 60px 20px; flex: 1; width: 100%; }
+
+    /* ── Success Screen Components ── */
+    .hmc-success-card {
+        background: var(--hmc-card);
+        border-radius: var(--hmc-radius-lg);
+        padding: 60px 40px;
+        text-align: center;
+        box-shadow: var(--hmc-shadow-md);
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Top decoration bar */
+    .hmc-success-card::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+        background: linear-gradient(90deg, #059669, #34D399);
+    }
+
+    .hmc-success-icon {
+        width: 90px; height: 90px;
+        background: linear-gradient(135deg, #059669, #34D399);
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 32px; box-shadow: 0 10px 30px rgba(5,150,105,.25);
+        animation: hmc-fadeInScale .5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .hmc-success-icon svg { width: 44px; height: 44px; color: #fff; }
+
+    @keyframes hmc-fadeInScale {
+        0% { opacity: 0; transform: scale(0.5); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes hmc-slideUp {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .hmc-success-card h3 { 
+        font-size: 28px; font-weight: 800; color: var(--hmc-navy); 
+        margin: 0 0 16px; animation: hmc-slideUp 0.6s ease-out 0.1s both; 
+    }
+    .hmc-success-msg {
+        font-size: 16px; color: var(--hmc-text-secondary); margin: 0 auto 32px;
+        line-height: 1.6; max-width: 540px; animation: hmc-slideUp 0.6s ease-out 0.2s both;
+    }
+
+    /* Reference Code Box */
+    .hmc-ref-code-display {
+        display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+        background: #F8FAFC; border: 2px dashed #CBD5E1;
+        padding: 24px 48px; border-radius: 12px;
+        margin-bottom: 32px; animation: hmc-slideUp 0.6s ease-out 0.3s both;
+        transition: var(--hmc-transition); cursor: copy;
+    }
+    .hmc-ref-code-display:hover { border-color: var(--hmc-teal); background: #F0F9FF; }
+    
+    .hmc-ref-code-display small {
+        font-size: 13px; font-weight: 600; letter-spacing: 1px;
+        color: var(--hmc-text-muted); text-transform: uppercase; margin-bottom: 8px;
+    }
+    
+    .hmc-ref-code-display .ref-number {
+        font-size: 32px; font-weight: 800; letter-spacing: 3px;
+        color: var(--hmc-navy); font-family: monospace; display: flex; align-items: center; gap: 12px;
+    }
+
+    .hmc-copy-icon { opacity: 0.5; transition: opacity 0.2s; }
+    .hmc-ref-code-display:hover .hmc-copy-icon { opacity: 1; color: var(--hmc-teal); }
+
+    .hmc-note { 
+        font-size: 14px; color: var(--hmc-text-muted); padding: 24px 32px 0;
+        border-top: 1px solid #E2E8F0; line-height: 1.5; animation: hmc-slideUp 0.6s ease-out 0.4s both; 
+    }
+
+    /* Actions */
+    .hmc-actions {
+        margin-top: 40px; display: flex; justify-content: center; gap: 16px;
+        animation: hmc-slideUp 0.6s ease-out 0.5s both;
+    }
+    .hmc-btn-home {
+        background: var(--hmc-navy); color: #fff; padding: 14px 32px;
+        border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 15px;
+        transition: var(--hmc-transition); display: inline-flex; align-items: center; gap: 8px;
+        box-shadow: 0 4px 12px rgba(0,32,91,0.15); border: none; cursor: pointer;
+    }
+    .hmc-btn-home:hover { background: #0F172A; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,32,91,0.2); }
+
+    /* Toast Notification */
+    .hmc-toast {
+        position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+        background: var(--hmc-navy); color: #fff; padding: 12px 24px; border-radius: 100px;
+        font-size: 14px; font-weight: 500; font-family: 'Inter', sans-serif;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2); opacity: 0; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: flex; align-items: center; gap: 8px; z-index: 1000;
+    }
+    .hmc-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 600px) {
+        .hmc-brand-bar { padding: 28px 20px !important; }
+        .hmc-brand-bar h2 { font-size: 22px !important; }
+        .hmc-success-card { padding: 40px 24px; }
+        .hmc-ref-code-display { padding: 20px; width: 100%; }
+        .hmc-ref-code-display .ref-number { font-size: 26px; }
+    }

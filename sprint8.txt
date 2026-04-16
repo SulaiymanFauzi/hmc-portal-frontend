@@ -1,0 +1,205 @@
+67373: IS CONSULTING – SPRINT TEMPLATE
+1. Sprint Overview (to be filled in by Team Lead)
+Project Name:
+HMC Clinical Attachment Management Portal
+Project Team members & Contact Information:
+Ekaterina Demenkova (Client Lead + Design)
+Sulaiyman Ahmad Fauzi (Technical Lead + Backend)
+Abdallah Almana (Team Lead + Documentation)
+Sprint Number/Week:
+Sprint 8 / Week 8
+Date:
+April 13, 2026
+Sprint Goal/Summary (brief):
+Sprint 8 marks the finalization and delivery of the HMC portal solution. The core objective was the consolidation of the development into a professional, production-ready package. Using the new 4-flow architecture (Flows A, B, C, and 3), we have implemented a dynamic, environment-agnostic system governed by Portal Site Settings. The solution, including all Power Automate flows and SharePoint data models, was successfully exported as a Managed solution and delivered to the HMC L&D team alongside comprehensive installation and UAT documentation. We are now awaiting final confirmation from the client to close out the handoff phase.
+
+2. Team Member Progress Report. The following three sections must be filled in by each team member.
+Team Member 1 Name: Ekaterina Demenkova (Client Lead + Design)
+a. What did you do last week?
+Story/Task ID
+Description
+Estimated Time
+Actual Time
+Accomplishments with link to evidence in Appendix
+Status (Started/ Ongoing/ Completed)
+US-73
+Authored the `HMC Portal - Installation & UAT Guide.pdf`, a comprehensively formatted, step-by-step installation and walkthrough manual. This guide includes screenshots for the L&D team, covering SharePoint list initialization from CSV, Environment Variable mapping (e.g., HR_Manager_Email), and Site Setting configuration.
+4 hrs
+4.5 hrs
+UAT Guide finalized and delivered. See Appendix: Evidence Screenshot (US-73).
+Completed
+US-44
+Coordinated the UAT session and walkthrough for Miss Lama and the L&D staff. Managed the live demonstration of the portal journey, ensuring each step of the installation guide was verified against the actual solution behavior.
+4 hrs
+4 hrs
+UAT session completed.
+Completed
+Total Time
+
+8 hrs
+8.5 hrs
+
+b. What were/are your blockers/challenges
+List any blockers and the mitigation strategies.
+Story/Task ID
+Blocker Description
+Severity*
+Mitigation Strategy & Expected Resolution Date
+None.
+* Severity – Critical/High/Medium/Low
+c. What do you plan to do next week?
+Story/Task ID
+Description
+Estimated Time
+Dependency (Story or Task Id)
+Comments
+US-63
+Assist in reviewing the final solution documentation for clarity and visual consistency before the final project close-out.
+2 hrs
+Final review pass
+Total Time
+
+2 hrs
+
+
+
+
+Team Member 2 Name: Sulaiyman Ahmad Fauzi (Technical Lead + Backend)
+a. What did you do last week?
+Story/Task ID
+Description
+Estimated Time
+Actual Time
+Accomplishments with link to evidence in Appendix
+Status (Started/ Ongoing/ Completed)
+US-51
+Rebuilt all four Power Automate flows (Flow A, Flow B, Flow C, Flow 3) in the production tenant to support high-reliability data capture. Flow A handles shell creation for 12 core applicant fields: FullName, Mobile, Email, PassportNumber, QID, Nationality, InstitutionName, ExperienceLevel, YearsOfExperience, Source, AvailableFrom, and AvailableTo. It generates the Reference Code (prefix: HMC-) and returns the itemId and referenceCode. Flow B handles base64 binary file uploads to the "Applicant Documents" library. Flow C manages confirmation emails to the applicant and internal alerts to the HR Manager. Flow 3 provides real-time status lookups via the Reference Code. All flow endpoints were dynamically linked to the portal via the new Site Settings architecture.
+5 hrs
+6.5 hrs
+Full end-to-end submission verified: SharePoint record created, documents filed, and notifications sent. See Appendix: Evidence Screenshots (US-51a, US-51b).
+Completed
+US-60
+Authored the `Powerflow Walkthrough (New).md` technical reference. This document provides the complete architecture overview, trigger input specifications, and expression guides (including base64ToBinary and guid concat logic) for all four flows (A, B, C, and 3). It also outlines the SharePoint list and document library requirements for the HMC tenant.
+4 hrs
+5 hrs
+Technical walkthrough complete and shared. See Appendix: Evidence Screenshot (US-60).
+Completed
+US-69
+Packaged the final `hmcclinicalapplications_1_0_0_1_managed.zip` managed solution for delivery. This included wrapping the Power Pages site, all 4 flows, and the core Environment Variables (`HR_Manager_Email`, `HMC_SharePoint_Site`, `HMC_Applications_List`). Verified that all internal flow connections were successfully converted from hardcoded values to Environment Variables.
+4 hrs
+4 hrs
+Managed solution exported and verified.
+Completed
+US-54
+Integrated Power Pages Site Settings to eliminate all hardcoded configuration from the JavaScript codebase. Created settings for `HMC/FlowA_GUID`, `HMC/FlowB_GUID`, `HMC/FlowC_GUID`, `HMC/Flow3_GUID`, and a `HMC/MaxFileUploadMB` limit of 3MB. These are read at runtime via Liquid into the `window.HMC_Config` object, allowing HMC admins to update system configuration (GUIDs/Extensions/Limits) without touching code.
+3 hrs
+4 hrs
+Site Settings live and successfully driving the portal configuration. See Appendix: Evidence Screenshot (US-54).
+Completed
+Total Time
+
+17 hrs
+19.5 hrs
+
+b. What were/are your blockers/challenges
+List any blockers and the mitigation strategies.
+Story/Task ID
+Blocker Description
+Severity*
+Mitigation Strategy & Expected Resolution Date
+None. All technical blockers were resolved during the production environment migration.
+* Severity – Critical/High/Medium/Low
+c. What do you plan to do next week?
+Story/Task ID
+Description
+Estimated Time
+Dependency (Story or Task Id)
+Comments
+US-67
+Perform final verification of the production environment configuration with the client IT team.
+2 hrs
+Final environment check
+Total Time
+
+2 hrs
+
+
+
+
+Team Member 3 Name: Abdallah Almana (Team Lead + Documentation)
+a. What did you do last week?
+Story/Task ID
+Description
+Estimated Time
+Actual Time
+Accomplishments with link to evidence in Appendix
+Status (Started/ Ongoing/ Completed)
+US-71
+Designed the structured UAT test scenarios and created the corresponding `HMC_Applications_TEST.csv` master template and the `HMC_UAT_Checklist.csv`. These files provide the foundational data for SharePoint initialization and the protocol for stakeholder verification.
+3 hrs
+4.5 hrs
+CSV templates and checklist finalized.
+Completed
+US-58
+Assembled and delivered the final 4-part delivery package to HMC: (1) `hmcclinicalapplications_1_0_0_1_managed.zip`, (2) `HMC Portal - Installation & UAT Guide.pdf`, (3) `HMC_Applications_TEST.csv`, and (4) `HMC_UAT_Checklist.csv`. As Team Lead, verified the integrity of the Managed solution zip and checked all documentation links before formal handoff.
+2 hrs
+2.5 hrs
+Final package delivered and acknowledged by Miss Lama. See Appendix: Evidence Screenshot (US-58).
+Completed
+Total Time
+
+5 hrs
+7 hrs
+
+
+
+b. What were/are your blockers/challenges
+List any blockers and the mitigation strategies.
+Story/Task ID
+Blocker Description
+Severity*
+Mitigation Strategy & Expected Resolution Date
+None. All documentation and schema activities were completed according to the accelerated end-of-project schedule.
+* Severity – Critical/High/Medium/Low
+c. What do you plan to do next week?
+Story/Task ID
+Description
+Estimated Time
+Dependency (Story or Task Id)
+Comments
+US-64
+Consolidate any final stakeholder feedback received from Miss Lama following the delivery of the solution package.
+2 hrs
+Final close-out activity
+Total Time
+
+2 hrs
+
+
+
+
+3. Risks (Short & Long Term) (to be filled in by Team Lead)
+Short-term: The solution depends on correctly mapping Environment Variables during import. Mitigation: Detailed instructions are included in the `HMC Portal - Installation & UAT Guide.pdf`.
+Long-term: Transition from student maintenance to internal HMC IT oversight. Mitigation: The `Powerflow Walkthrough (New).md` provides the necessary blueprints for internal reconstruction.
+4. Team Reflection (Retrospective) (to be filled in by Team Lead)
+What went well overall: The delivery of the 4-part UAT package was a major milestone. Having the `Powerflow Walkthrough (New)` and the `Installation & UAT Guide` prepared ensured that the handoff to HMC is structured and repeatable. The move to a Site Settings-based configuration has successfully decoupled the front-end logic from the environment-specific GUIDs.
+What didn't go well overall: The dependency on managed solution exports meant that any minor configuration change required a full solution reload. In future phases, we would prioritize setting up a direct deployment pipeline.
+5. Community Partner Relationship (to be filled in by Client Liaison)
+The handover of the final solution package and UAT guides to Miss Lama was well-received. The client specifically appreciated the step-by-step nature of the PDF guide and the inclusion of test checklists. Relationship quality: 5/5.
+Note: This is strictly confidential - no information provided here will be shared with community partners.
+Appendix
+All links, attachments and evidence screenshots to support the Sprint report filled in by all team members.
+Trello timeline screenshot:
+[To be inserted before submission]
+Link to Trello Burndown Chart:
+[To be inserted before submission]
+URL to the team's community partner meeting notes:
+[To be inserted before submission]
+Evidence Screenshot (US-44a) – UAT Test Checklist (HMC_UAT_Checklist.csv):
+Evidence Screenshot (US-51a) – Power Automate: Flow A (Shell Creation) trigger inputs:
+Evidence Screenshot (US-51b) – SharePoint Document Library: "Applicant Documents" setup:
+Evidence Screenshot (US-54) – Portal Management Site Settings: HMC/FlowA_GUID through HMC/AllowedExtensions:
+Evidence Screenshot (US-58) – Final Delivery Bundle: ZIP, PDF, and 2 CSVs:
+Evidence Screenshot (US-60) – Powerflow Walkthrough (New).md:
+Evidence Screenshot (US-73) – HMC Portal - Installation & UAT Guide.pdf (Sample Page):
+GitHub commits (if applicable): N/A - Power Platform development (no Git repo). Code tracked via Power Pages source control and VS Code project exports.

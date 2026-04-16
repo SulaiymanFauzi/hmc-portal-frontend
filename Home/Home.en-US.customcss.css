@@ -1,0 +1,491 @@
+/* ── Font imports (Power Pages CDN) ── */
+@import url('https://content.powerapps.com/resource/powerappsportal/fonts/inter/v12/500.css');
+@import url('https://content.powerapps.com/resource/powerappsportal/fonts/inter/v12/300.css');
+
+/* ══════════════════════════════════════════════
+   HMC HOME PAGE — Custom CSS
+   Hamad Medical Corporation Training Portal
+   ══════════════════════════════════════════════ */
+
+/* ── Design Tokens ── */
+:root {
+    --hmc-navy:         #00205B;
+    --hmc-navy-light:   #0A3A7A;
+    --hmc-teal:         #007A87;
+    --hmc-teal-light:   #00969F;
+    --hmc-teal-dark:    #005F6B;
+    --hmc-light-blue:   #EAF6FA;
+    --hmc-bg:           #F4F7FA;
+    --hmc-card:         #FFFFFF;
+    --hmc-border:       #E2E8F0;
+    --hmc-text:         #1A1D2E;
+    --hmc-text-sec:     #64748B;
+    --hmc-success:      #059669;
+    --hmc-warning:      #D97706;
+    --hmc-danger:       #DC2626;
+    --hmc-shadow-sm:    0 1px 3px rgba(0,32,91,0.06), 0 1px 2px rgba(0,32,91,0.04);
+    --hmc-shadow-md:    0 4px 16px rgba(0,32,91,0.08);
+    --hmc-radius:       12px;
+    --hmc-transition:   all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ══════════════════════════════════════════════
+   HERO BANNER
+   ══════════════════════════════════════════════ */
+
+.hmc-home-hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--hmc-navy) 0%, var(--hmc-navy-light) 55%, var(--hmc-teal-dark) 100%);
+    padding: 48px 40px 52px;
+    overflow: hidden;
+    margin: -8px -15px 0;   /* bleed past Power Pages page padding */
+}
+
+.hmc-home-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 80% 20%, rgba(91,188,214,0.18) 0%, transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(200,169,81,0.10) 0%, transparent 45%);
+}
+
+/* Decorative orbs */
+.hmc-hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.hmc-hero-orb-1 {
+    width: 320px; height: 320px;
+    top: -120px; right: -60px;
+    background: radial-gradient(circle, rgba(0,122,135,0.22) 0%, transparent 70%);
+}
+.hmc-hero-orb-2 {
+    width: 200px; height: 200px;
+    bottom: -80px; left: 8%;
+    background: radial-gradient(circle, rgba(200,169,81,0.12) 0%, transparent 70%);
+}
+
+.hmc-home-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.hmc-home-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.11);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 100px;
+    padding: 6px 16px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.88);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+}
+
+.hmc-home-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 12px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.hmc-home-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.68);
+    margin: 0;
+    line-height: 1.65;
+    max-width: 580px;
+}
+
+/* ══════════════════════════════════════════════
+   STATS BAR
+   ══════════════════════════════════════════════ */
+
+.hmc-home-stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: var(--hmc-card);
+    border-bottom: 1px solid var(--hmc-border);
+    padding: 16px 40px;
+    margin: 0 -15px;
+    flex-wrap: wrap;
+    box-shadow: var(--hmc-shadow-sm);
+}
+
+.hmc-home-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--hmc-text-sec);
+    padding: 4px 0;
+    flex: 1;
+    min-width: 180px;
+}
+
+.hmc-home-stat svg {
+    color: var(--hmc-teal);
+    flex-shrink: 0;
+}
+
+.hmc-home-stat strong {
+    color: var(--hmc-text);
+    font-weight: 600;
+}
+
+.hmc-home-stat-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--hmc-border);
+    margin: 0 28px;
+    flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════
+   ENTITY LIST WRAPPER
+   ══════════════════════════════════════════════ */
+
+/* Power Pages renders the entity list outside .hmc-home-list-wrapper,
+   so we target the standard Power Pages classes directly */
+
+/* Page background */
+body,
+.page-content-wrapper,
+.content-page {
+    background: var(--hmc-bg) !important;
+}
+
+/* ── Filters bar ── */
+#entitylist-filters {
+    background: var(--hmc-card) !important;
+    border-radius: var(--hmc-radius) !important;
+    padding: 16px 20px !important;
+    margin: 28px 0 20px !important;
+    box-shadow: var(--hmc-shadow-sm) !important;
+    border: 1px solid var(--hmc-border) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Filter dropdown button (#dropdown_0 already styled inline by JS) */
+.entitylist-filter-option-group .dropdown-toggle,
+.entitylist-filter-option-group > button {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--hmc-navy);
+    transition: var(--hmc-transition);
+}
+
+/* Filter dropdown menu */
+.entitylist-filter-option-group .dropdown-menu {
+    border: 1px solid var(--hmc-border);
+    border-radius: 10px;
+    box-shadow: var(--hmc-shadow-md);
+    padding: 6px;
+    font-family: 'Inter', sans-serif;
+    min-width: 200px;
+}
+
+.entitylist-filter-option-group .dropdown-menu > li > a,
+.entitylist-filter-option-group .dropdown-menu label {
+    border-radius: 7px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    color: var(--hmc-text);
+    transition: background 0.15s;
+}
+
+.entitylist-filter-option-group .dropdown-menu > li > a:hover,
+.entitylist-filter-option-group .dropdown-menu label:hover {
+    background: var(--hmc-light-blue);
+    color: var(--hmc-teal);
+}
+
+/* Apply / filter submit button */
+.btn-entitylist-filter-submit {
+    background: var(--hmc-teal) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 9px 20px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    font-family: 'Inter', sans-serif !important;
+    transition: var(--hmc-transition) !important;
+    box-shadow: 0 2px 8px rgba(0,122,135,0.25) !important;
+}
+
+.btn-entitylist-filter-submit:hover {
+    background: var(--hmc-teal-dark) !important;
+    box-shadow: 0 4px 12px rgba(0,122,135,0.35) !important;
+    transform: translateY(-1px);
+}
+
+/* ── Entity List Table ── */
+.entitylist .table-responsive {
+    border-radius: var(--hmc-radius);
+    overflow: hidden;
+    box-shadow: var(--hmc-shadow-sm);
+    border: 1px solid var(--hmc-border);
+    background: var(--hmc-card);
+}
+
+.entitylist table,
+.entity-grid table,
+table.table {
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 0;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.table thead tr {
+    background: var(--hmc-navy) !important;
+}
+
+table.table thead th {
+    background: var(--hmc-navy) !important;
+    color: rgba(255,255,255,0.85) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.7px !important;
+    text-transform: uppercase !important;
+    padding: 14px 18px !important;
+    border: none !important;
+    white-space: nowrap;
+}
+
+table.table thead th a {
+    color: rgba(255,255,255,0.85) !important;
+    text-decoration: none;
+}
+
+table.table thead th a:hover {
+    color: #fff !important;
+}
+
+/* Sort arrows */
+table.table thead th .fa-sort,
+table.table thead th .fa-sort-asc,
+table.table thead th .fa-sort-desc {
+    color: rgba(255,255,255,0.5) !important;
+    margin-left: 6px;
+}
+
+table.table tbody tr {
+    border-bottom: 1px solid var(--hmc-border);
+    transition: background 0.15s ease;
+}
+
+table.table tbody tr:last-child {
+    border-bottom: none;
+}
+
+table.table tbody tr:hover {
+    background: var(--hmc-light-blue) !important;
+}
+
+table.table tbody td {
+    padding: 14px 18px !important;
+    font-size: 14px !important;
+    color: var(--hmc-text) !important;
+    vertical-align: middle !important;
+    border: none !important;
+}
+
+/* Links inside table */
+table.table tbody td a {
+    color: var(--hmc-teal);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+table.table tbody td a:hover {
+    color: var(--hmc-teal-dark);
+    text-decoration: underline;
+}
+
+/* Status badge styling (common Power Pages patterns) */
+table.table tbody td .label,
+table.table tbody td .badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.3px;
+}
+
+table.table tbody td .label-default,
+table.table tbody td .label-info {
+    background: var(--hmc-light-blue);
+    color: var(--hmc-teal);
+}
+
+table.table tbody td .label-success {
+    background: #ECFDF5;
+    color: var(--hmc-success);
+}
+
+table.table tbody td .label-warning {
+    background: #FFFBEB;
+    color: var(--hmc-warning);
+}
+
+table.table tbody td .label-danger {
+    background: #FEF2F2;
+    color: var(--hmc-danger);
+}
+
+/* ── No results message ── */
+.view-empty {
+    background: var(--hmc-card);
+    border: 1px solid var(--hmc-border);
+    border-radius: var(--hmc-radius);
+    padding: 60px 40px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    color: var(--hmc-text-sec);
+    font-size: 15px;
+    box-shadow: var(--hmc-shadow-sm);
+}
+
+/* ── Pagination ── */
+.pagination-container,
+ul.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 8px;
+    font-family: 'Inter', sans-serif;
+}
+
+ul.pagination > li > a,
+ul.pagination > li > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--hmc-border);
+    color: var(--hmc-text);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    background: var(--hmc-card);
+    transition: var(--hmc-transition);
+    box-shadow: var(--hmc-shadow-sm);
+}
+
+ul.pagination > li > a:hover {
+    background: var(--hmc-light-blue);
+    border-color: var(--hmc-teal);
+    color: var(--hmc-teal);
+}
+
+ul.pagination > li.active > a,
+ul.pagination > li.active > span {
+    background: var(--hmc-navy);
+    border-color: var(--hmc-navy);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,32,91,0.22);
+}
+
+ul.pagination > li.disabled > a,
+ul.pagination > li.disabled > span {
+    background: var(--hmc-bg);
+    color: #CBD5E1;
+    border-color: var(--hmc-border);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ── Page size selector ── */
+.page-size-select-label,
+.view-pager .page-size {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--hmc-text-sec);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.view-pager select,
+.page-size select {
+    border: 1px solid var(--hmc-border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--hmc-text);
+    background: var(--hmc-card);
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.view-pager select:focus,
+.page-size select:focus {
+    outline: none;
+    border-color: var(--hmc-teal);
+}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+    .hmc-home-hero {
+        padding: 36px 20px 40px;
+        margin: 0 -15px;
+    }
+
+    .hmc-home-title {
+        font-size: 26px;
+    }
+
+    .hmc-home-stats-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 20px;
+        gap: 12px;
+    }
+
+    .hmc-home-stat-divider {
+        display: none;
+    }
+
+    #entitylist-filters {
+        margin: 20px 0 16px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    table.table thead th,
+    table.table tbody td {
+        padding: 12px 12px !important;
+        font-size: 13px !important;
+    }
+}

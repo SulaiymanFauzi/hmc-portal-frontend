@@ -1,0 +1,234 @@
+<!-- ============================================================
+     HMC TRAINING APPLICATION — STEP 2: PROFESSIONAL DETAILS
+     Power Pages Custom HTML · Paste into web page "HTML" tab
+     ============================================================ -->
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMC Training Application – Step 2</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+<div id="hmc-app-wrapper">
+
+    <!-- ═══ Brand Header ═══ -->
+    <div class="hmc-brand-bar">
+        <div class="hmc-brand-content">
+            <div class="hmc-brand-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Training Application
+            </div>
+            <h2>HMC Training Application</h2>
+            <p>Complete your application in 3 simple steps.</p>
+        </div>
+    </div>
+
+    <!-- ═══ Step Progress ═══ -->
+    <div class="hmc-stepper">
+        <div class="hmc-stepper-inner">
+            <div class="hmc-step done" id="step1">
+                <div class="hmc-step-circle">✓</div>
+                <span class="hmc-step-label">Personal Info</span>
+            </div>
+            <div class="hmc-step active" id="step2">
+                <div class="hmc-step-circle">2</div>
+                <span class="hmc-step-label">Professional Details</span>
+            </div>
+            <div class="hmc-step" id="step3">
+                <div class="hmc-step-circle">3</div>
+                <span class="hmc-step-label">Documents & Submit</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ FORM ═══ -->
+    <div class="hmc-main-content">
+
+        <div class="hmc-section-card">
+            <h3 class="hmc-section-title">
+                <span class="hmc-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 10 3 12 0v-5"/></svg>
+                </span>
+                Professional &amp; Training Details
+            </h3>
+            <p class="hmc-section-subtitle">Tell us about your background and preferred training period.</p>
+
+            <div class="hmc-form-grid">
+
+                <!-- Institution Name -->
+                <div class="hmc-form-group">
+                    <label for="fieldInstitution">Institution / Employer Name <span class="required-star">*</span></label>
+                    <input type="text" id="fieldInstitution" required>
+                </div>
+
+                <!-- Experience Level -->
+                <div class="hmc-form-group">
+                    <label for="fieldExperience">Experience Level <span class="required-star">*</span></label>
+                    <select id="fieldExperience" required>
+
+                        <option value="Student">Student</option>
+                        <option value="Fresh Graduate">Fresh Graduate</option>
+                        <option value="Professional">Professional</option>
+                    </select>
+                </div>
+
+                <!-- Years of Experience (conditional) -->
+                <div class="hmc-form-group" id="yearsExpGroup" style="display: none;">
+                    <label for="fieldYearsExp">Years of Experience <span class="required-star">*</span></label>
+                    <select id="fieldYearsExp">
+
+                        <option value="1-2 Years">1–2 Years</option>
+                        <option value="3-5 Years">3–5 Years</option>
+                        <option value="5+ Years">5+ Years</option>
+                    </select>
+                </div>
+
+                <!-- Source -->
+                <div class="hmc-form-group">
+                    <label for="fieldSource">How did you hear about us? <span class="required-star">*</span></label>
+                    <select id="fieldSource" required>
+
+                        <option value="University">University</option>
+                        <option value="Social Media">Social Media</option>
+                        <option value="Colleague">Colleague</option>
+                        <option value="HMC Website">HMC Website</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Available From -->
+                <div class="hmc-form-group">
+                    <label for="fieldAvailableFrom">Available From <span class="required-star">*</span></label>
+                    <input type="date" id="fieldAvailableFrom" required>
+                </div>
+
+                <!-- Available To -->
+                <div class="hmc-form-group">
+                    <label for="fieldAvailableTo">Available To <span class="required-star">*</span></label>
+                    <input type="date" id="fieldAvailableTo" required>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="hmc-disclaimer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div class="hmc-disclaimer-content">
+                <strong>Your training category will be determined by our team</strong>
+                The classification of your training track (Clinical or Non-Clinical) will be determined by our HR team and the relevant department based on your qualifications, degree, and field of specialisation. You do not need to select a category — simply provide your details and upload the applicable documents below.
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="hmc-nav-bar">
+            <button class="hmc-btn-back" id="btnBack2" onclick="goBack()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Back
+            </button>
+            <button class="hmc-btn-next" id="btnNext2" onclick="goToStep3()">
+                Next: Documents &amp; Submit
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+(function () {
+    // ── Restore fields from sessionStorage ──
+    var selectFields = ['fieldExperience', 'fieldYearsExp', 'fieldSource'];
+    var textFields   = ['fieldInstitution', 'fieldAvailableFrom', 'fieldAvailableTo'];
+
+    selectFields.concat(textFields).forEach(function (id) {
+        var saved = sessionStorage.getItem('hmc_' + id);
+        if (saved) {
+            var el = document.getElementById(id);
+            if (el) el.value = saved;
+        }
+    });
+
+    // ── Conditional years of experience ──
+    function toggleYearsExp() {
+        var val = document.getElementById('fieldExperience').value;
+        var group = document.getElementById('yearsExpGroup');
+        if (val === 'Professional') {
+            group.style.display = 'flex';
+            document.getElementById('fieldYearsExp').required = true;
+        } else {
+            group.style.display = 'none';
+            document.getElementById('fieldYearsExp').required = false;
+            document.getElementById('fieldYearsExp').value = '';
+        }
+    }
+
+    document.getElementById('fieldExperience').addEventListener('change', toggleYearsExp);
+    toggleYearsExp(); // run on load to restore state
+
+    window.goBack = function () {
+        // IMPORTANT: Replace with actual Step 1 URL
+        window.location.href = '/application-step-1';
+    };
+
+    window.goToStep3 = function () {
+        var errors = [];
+
+        // Required text
+        [{id:'fieldInstitution',label:'Institution / Employer Name'},
+         {id:'fieldAvailableFrom',label:'Available From'},
+         {id:'fieldAvailableTo',label:'Available To'}].forEach(function (f) {
+            var el = document.getElementById(f.id);
+            el.classList.remove('invalid');
+            if (!el.value.trim()) {
+                errors.push(f.label);
+                el.classList.add('invalid');
+            }
+        });
+
+        // Required selects
+        [{id:'fieldExperience',label:'Experience Level'},
+         {id:'fieldSource',label:'Source'}].forEach(function (f) {
+            var el = document.getElementById(f.id);
+            el.classList.remove('invalid');
+            if (!el.value) {
+                errors.push(f.label);
+                el.classList.add('invalid');
+            }
+        });
+
+        // Conditional
+        if (document.getElementById('fieldExperience').value === 'Professional') {
+            var yearsEl = document.getElementById('fieldYearsExp');
+            if (!yearsEl.value) {
+                errors.push('Years of Experience');
+                yearsEl.classList.add('invalid');
+            }
+        }
+
+        // Date range
+        var fromDate = document.getElementById('fieldAvailableFrom').value;
+        var toDate   = document.getElementById('fieldAvailableTo').value;
+        if (fromDate && toDate && new Date(toDate) <= new Date(fromDate)) {
+            errors.push('"Available To" must be after "Available From"');
+            document.getElementById('fieldAvailableTo').classList.add('invalid');
+        }
+
+        if (errors.length > 0) {
+            alert('Please complete the following required fields:\n\n• ' + errors.join('\n• '));
+            return;
+        }
+
+        // Save to sessionStorage
+        ['fieldInstitution','fieldExperience','fieldYearsExp','fieldSource','fieldAvailableFrom','fieldAvailableTo'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) sessionStorage.setItem('hmc_' + id, el.value);
+        });
+
+        // Navigate to Step 3
+        // IMPORTANT: Replace the URL below with the actual Power Pages URL for Step 3
+        window.location.href = '/application-step-3';
+    };
+})();
+</script>

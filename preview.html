@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMC Application — Local Preview</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; }
+    </style>
+</head>
+<body>
+
+<!-- 
+  LOCAL PREVIEW ONLY 
+  This file wraps the Power Pages custom HTML for local browser testing.
+  The shell.ajaxSafePost calls are mocked below so submit triggers a simulated flow.
+-->
+
+<!-- Embed the actual page HTML -->
+<!--#include file="File Upload Cert and Resume.en-US.webpage.copy.html" -->
+<!-- Since SSI doesn't work locally, we inline some mock content loading via JS below -->
+
+<div id="page-container"></div>
+
+<script>
+    // Mock the Power Pages 'shell' object for local testing
+    window.shell = {
+        ajaxSafePost: function(options) {
+            console.log('[MOCK shell.ajaxSafePost]', options.url, JSON.parse(options.data));
+            
+            return {
+                done: function(cb) {
+                    // Simulate a delay and response
+                    setTimeout(function() {
+                        if (options.url.includes('FLOW_A') || options.url.includes('CREATE_SHELL')) {
+                            cb(JSON.stringify({
+                                status: "success",
+                                itemId: "mock-item-" + Math.floor(Math.random() * 9999),
+                                referenceCode: "HMC-" + Math.random().toString(36).substring(2, 6).toUpperCase()
+                            }));
+                        } else {
+                            cb(JSON.stringify({ status: "success" }));
+                        }
+                    }, 800 + Math.random() * 1200);
+                    return this;
+                },
+                fail: function(cb) {
+                    this._failCb = cb;
+                    return this;
+                },
+                always: function(cb) {
+                    return this;
+                }
+            };
+        }
+    };
+</script>
+
+<!-- Load the page HTML via fetch -->
+<script>
+    fetch('File Upload Cert and Resume.en-US.webpage.copy.html')
+        .then(r => r.text())
+        .then(html => {
+            document.getElementById('page-container').innerHTML = html;
+            // Now load the custom JS
+            var script = document.createElement('script');
+            script.src = 'File Upload Cert and Resume.en-US.customjs.js';
+            document.body.appendChild(script);
+        })
+        .catch(err => {
+            document.getElementById('page-container').innerHTML = '<p style="padding:40px;color:red;">Could not load the form HTML. Make sure you are running this via a local server (e.g. <code>npx serve .</code>), not by double-clicking the file.</p>';
+        });
+</script>
+
+</body>
+</html>

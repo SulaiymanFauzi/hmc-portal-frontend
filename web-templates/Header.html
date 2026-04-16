@@ -1,0 +1,329 @@
+<!--
+  ╔══════════════════════════════════════════════════╗
+  ║  HMC PORTAL HEADER — Web Template               ║
+  ║  Hamad Medical Corporation                       ║
+  ║  Upload /hmc-logo.png to Power Pages Web Files  ║
+  ╚══════════════════════════════════════════════════╝
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ── HMC Header Design System ── */
+  :root {
+    --hmc-navy:        #00205B;
+    --hmc-navy-mid:    #0A3A7A;
+    --hmc-teal:        #007A87;
+    --hmc-teal-light:  #5BBCD6;
+    --hmc-light-blue:  #EAF6FA;
+    --hmc-gold:        #C8A951;
+    --hmc-white:       #FFFFFF;
+    --hmc-transition:  all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Top utility bar ── */
+  .hmc-top-bar {
+    background: var(--hmc-navy);
+    padding: 7px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .hmc-top-bar a {
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+
+  .hmc-top-bar a:hover {
+    color: var(--hmc-white);
+  }
+
+  .hmc-top-bar .hmc-top-divider {
+    width: 1px;
+    height: 12px;
+    background: rgba(255,255,255,0.25);
+  }
+
+  /* ── Main Header ── */
+  .hmc-header {
+    background: var(--hmc-white);
+    box-shadow: 0 2px 20px rgba(0, 32, 91, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .hmc-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 76px;
+  }
+
+  /* ── Logo ── */
+  .hmc-logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .hmc-logo-link img {
+    height: 54px;
+    width: auto;
+    display: block;
+    /* Crisp rendering for logo */
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  /* ── Navigation ── */
+  .hmc-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hmc-nav li {
+    position: relative;
+  }
+
+  .hmc-nav a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    color: var(--hmc-navy);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: var(--hmc-transition);
+    white-space: nowrap;
+  }
+
+  .hmc-nav a:hover {
+    background: var(--hmc-light-blue);
+    color: var(--hmc-teal);
+  }
+
+  .hmc-nav a.active {
+    background: var(--hmc-light-blue);
+    color: var(--hmc-teal);
+    font-weight: 600;
+  }
+
+  .hmc-nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    right: 16px;
+    height: 2px;
+    background: var(--hmc-teal);
+    border-radius: 2px 2px 0 0;
+  }
+
+  /* ── Header CTA Button ── */
+  .hmc-header-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: var(--hmc-teal);
+    color: var(--hmc-white) !important;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: var(--hmc-transition);
+    box-shadow: 0 2px 8px rgba(0, 122, 135, 0.25);
+    margin-left: 12px;
+  }
+
+  .hmc-header-cta:hover {
+    background: #005F6B !important;
+    color: var(--hmc-white) !important;
+    box-shadow: 0 4px 14px rgba(0, 122, 135, 0.35);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  /* ── Portal label badge ── */
+  .hmc-portal-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1.5px solid rgba(0, 32, 91, 0.12);
+    border-radius: 8px;
+    margin-left: 16px;
+  }
+
+  .hmc-portal-badge span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--hmc-navy);
+    letter-spacing: 0.3px;
+  }
+
+  .hmc-portal-badge .hmc-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--hmc-teal);
+    border-radius: 50%;
+    animation: hmc-pulse 2s infinite;
+  }
+
+  @keyframes hmc-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.6; transform: scale(1.2); }
+  }
+
+  /* ── Mobile hamburger ── */
+  .hmc-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+
+  .hmc-hamburger:hover {
+    background: var(--hmc-light-blue);
+  }
+
+  .hmc-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--hmc-navy);
+    border-radius: 2px;
+    transition: var(--hmc-transition);
+  }
+
+  /* Mobile nav drawer */
+  .hmc-mobile-nav {
+    display: none;
+    background: var(--hmc-white);
+    border-top: 1px solid rgba(0, 32, 91, 0.08);
+    padding: 12px 20px 20px;
+    box-shadow: 0 8px 20px rgba(0, 32, 91, 0.1);
+  }
+
+  .hmc-mobile-nav.open {
+    display: block;
+  }
+
+  .hmc-mobile-nav a {
+    display: block;
+    padding: 12px 16px;
+    color: var(--hmc-navy);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    transition: background 0.2s;
+  }
+
+  .hmc-mobile-nav a:hover {
+    background: var(--hmc-light-blue);
+    color: var(--hmc-teal);
+  }
+
+  .hmc-mobile-cta {
+    display: block;
+    margin-top: 12px;
+    padding: 12px 20px;
+    background: var(--hmc-teal);
+    color: var(--hmc-white) !important;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  /* ── Responsive breakpoints ── */
+  @media (max-width: 900px) {
+    .hmc-header-inner {
+      padding: 0 20px;
+      height: 68px;
+    }
+    .hmc-top-bar {
+      padding: 6px 20px;
+    }
+    .hmc-nav,
+    .hmc-header-cta,
+    .hmc-portal-badge {
+      display: none;
+    }
+    .hmc-hamburger {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hmc-logo-link img {
+      height: 44px;
+    }
+    .hmc-top-bar {
+      display: none;
+    }
+  }
+</style>
+
+<!-- ── Top Utility Bar ── -->
+<div class="hmc-top-bar">
+  <a href="https://www.hamad.qa" target="_blank" rel="noopener">HMC Main Site</a>
+  <div class="hmc-top-divider"></div>
+  <a href="https://www.hamad.qa/EN/Media-Center/Pages/default.aspx" target="_blank" rel="noopener">Media Centre</a>
+  <div class="hmc-top-divider"></div>
+  <a href="https://www.hamad.qa/EN/Patients-and-Visitors/Pages/default.aspx" target="_blank" rel="noopener">Patients &amp; Visitors</a>
+</div>
+
+<!-- ── Main Header ── -->
+<header class="hmc-header" role="banner">
+  <div class="hmc-header-inner">
+
+    <!-- Logo -->
+    <a href="/" class="hmc-logo-link" aria-label="Hamad Medical Corporation – Home">
+      <img src="/hmc-logo.png"
+           alt="Hamad Medical Corporation – مؤسسة حمد الطبية"
+           onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <!-- Fallback text logo if image is missing -->
+      <div style="display:none; align-items:center; gap:12px;">
+        <div style="width:48px;height:48px;background:linear-gradient(135deg,#00205B,#007A87);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 4 C8 4 4 8 4 14 C4 20 8 24 14 24 C20 24 24 20 24 14" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M14 8 C10 8 7 11 7 14" stroke="#5BBCD6" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:16px;font-weight:700;color:#00205B;font-family:'Inter',sans-serif;line-height:1.2;">Hamad Medical</div>
+          <div style="font-size:13px;font-weight:500;color:#007A87;font-family:'Inter',sans-serif;">Corporation</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Right side: portal badge + sign out (Removed for public site) -->
+  </div>
+</header>

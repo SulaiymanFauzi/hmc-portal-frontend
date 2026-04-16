@@ -1,0 +1,283 @@
+67373: IS CONSULTING – SPRINT TEMPLATE
+1. Sprint Overview (to be filled in by Team Lead)
+Project Name:
+HMC Clinical Attachment Management Portal
+Project Team members & Contact Information:
+Ekaterina Demenkova (Client Lead + Design)
+Sulaiyman Ahmad Fauzi (Technical Lead + Backend)
+Abdallah Almana (Team Lead + Documentation)
+Sprint Number/Week:
+Sprint 8 / Week 8
+Date:
+April 5, 2026
+Sprint Goal/Summary (brief):
+Major architectural rebuild focused on correctness over speed. Rebuilt the portal from a 2-page form into a proper 3-step multi-page flow (Personal Info, Professional Details, Documents & Submit) with sessionStorage carrying data between pages. Separated the monolithic upload payload into a two-flow system (Flow A for text data + reference code, Flow B per-file upload) to fix silent failures on large submissions. Complete visual redesign to professional HMC navy/teal palette. SharePoint list schema rebuilt to match HR Excel roster. UAT package preparation underway for Wednesday delivery.
+
+2. Team Member Progress Report. The following three sections must be filled in by each team member.
+Team Member 1 Name: Ekaterina Demenkova (Client Lead + Design)
+a. What did you do last week?
+Story/Task ID
+Description
+Estimated Time
+Actual Time
+Accomplishments with link to evidence in Appendix
+Status (Started/ Ongoing/ Completed)
+US-40
+Led the visual redesign of all three application steps. Shifted from the earlier style to a sharper, flat, professional look with consistent use of HMC navy/teal/gold palette, clean card layouts, and flat SVG icons. Applied across Step 1 (Personal Info), Step 2 (Professional Details), and Step 3 (Documents & Submit). Refined the Document Uploads card on Step 3 to read as informational rather than interactive. Removed placeholder text from Step 2 inputs.
+5 hrs
+6 hrs
+All 3 steps redesigned with consistent HMC branding. See Appendix: Evidence Screenshots (US-40a, US-40b, US-40c).
+Completed
+US-41
+Reviewed the client's original Excel tracker and flagged the gap between what the portal currently collects vs. what the SharePoint list expects. Identified missing fields: Gender, Training Area, Job Category, Request Type, Attendance Objectives. Raised this as a discussion point for Wednesday's UAT session with Miss Lama.
+3 hrs
+3 hrs
+Gap analysis documented with field-by-field comparison. Shared with team.
+Completed
+US-42
+Coordinated with Sulaiyman on the 3-step flow transition, tested the sessionStorage data passing between pages, verified that navigating back and forth between steps preserves user input. Prepared the agenda and logistics for Wednesday's full demo and UAT session with HMC.
+4 hrs
+4 hrs
+Multi-step navigation tested, UAT session agenda drafted and shared.
+Completed
+Total Time
+
+12 hrs
+13 hrs
+
+
+
+b. What were/are your blockers/challenges
+List any blockers and the mitigation strategies.
+Story/Task ID
+Blocker Description
+Severity*
+Mitigation Strategy & Expected Resolution Date
+US-40
+Aligning the visual design across 3 separate Power Pages web pages required managing separate stylesheets per page
+Medium
+Created a shared CSS module injected via the portal header template. Resolved on Apr 3.
+US-41
+The Excel tracker from HMC contains ~6 fields that exist in SharePoint but are not yet in the portal form. Need Miss Lama's decision on whether to add them now or defer to Phase 2
+Medium
+Top agenda item for Wednesday's UAT and demo session. Expected resolution: Apr 9.
+* Severity – Critical/High/Medium/Low
+c. What do you plan to do next week?
+Story/Task ID
+Description
+Estimated Time
+Dependency (Story or Task Id)
+Comments
+US-44
+Lead the UAT session with HMC on Wednesday. Coordinate with Miss Lama on who from L&D will test, share test package in advance, be primary contact during the session. Done = UAT session completed, feedback collected.
+5 hrs
+US-40, US-41
+Primary deliverable for next week
+US-45
+Collect and triage UAT feedback: categorize each issue as blocker, UI tweak, or Phase 2 item. Share prioritized list with team by end of Wednesday. Done = categorized feedback document shared with team.
+3 hrs
+US-44
+Quick turnaround on feedback
+US-46
+Confirm with Miss Lama whether portal applicant-facing language (button labels, section headings, error messages) matches what L&D staff are used to seeing. Provide guidance on how the existing Excel workflow maps to the new SharePoint list. Done = language alignment confirmed or change list produced.
+3 hrs
+US-42
+Client alignment
+US-47
+Final UI review pass if field alignment question is resolved before Wednesday, ensure newly added fields feel visually consistent with existing form steps. Done = all fields styled consistently.
+3 hrs
+US-42, US-46
+Conditional on Lama decision
+Total Time
+
+14 hrs
+
+
+
+Team Member 2 Name: Sulaiyman Ahmad Fauzi (Technical Lead + Backend)
+a. What did you do last week?
+Story/Task ID
+Description
+Estimated Time
+Actual Time
+Accomplishments with link to evidence in Appendix
+Status (Started/ Ongoing/ Completed)
+US-48
+Rebuilt the form architecture from a 2-page design into a 3-step multi-page flow: Step 1 (Personal Info), Step 2 (Professional Details), Step 3 (Documents & Submit). Each step is a separate Power Pages web page with sessionStorage passing data between them. The previous design had an email verification step mid-flow that interrupted the user experience and caused confusion about submission state.
+6 hrs
+7 hrs
+3-step flow fully functional. See Appendix: Evidence Screenshots (US-40a, US-40b, US-40c).
+Completed
+US-49
+Rewrote the document upload logic from scratch. The previous approach bundled all files into one JSON payload that hit Power Pages' 2MB request body limit, causing silent failures on submissions with 3+ files. New two-flow system: Flow A creates the application record and returns a reference code, Flow B uploads each file individually to the existing record. Each upload is independent and retriable.
+5 hrs
+5 hrs
+Two-flow upload system working. Per-file uploads tested with up to 14 documents. See Appendix: Evidence Screenshots (US-49a, US-49b).
+Completed
+US-50
+Built the adaptive document upload UI on Step 3. Required/optional document list changes dynamically based on experience level (Student, Fresh Graduate, Professional). Added validation modal that blocks submission if required documents are missing. Added per-file success indicators.
+3 hrs
+3 hrs
+Adaptive upload list and validation working for all 3 experience levels. See Appendix: Evidence Screenshot (US-50).
+Completed
+Total Time
+
+14 hrs
+15 hrs
+
+
+
+b. What were/are your blockers/challenges
+List any blockers and the mitigation strategies.
+Story/Task ID
+Blocker Description
+Severity*
+Mitigation Strategy & Expected Resolution Date
+US-48
+Power Pages has a strict 2MB request body limit which was causing silent failures when submitting forms with multiple file attachments bundled in one payload
+High
+Separated into two-flow architecture (Flow A for text, Flow B per-file). Eliminated the payload size issue entirely. Resolved on Apr 2.
+US-49
+SessionStorage data can be lost if the user refreshes the browser mid-flow, which would cause Step 2/3 to lose Step 1 data
+Medium
+Added validation check at the start of each step that redirects back to Step 1 if sessionStorage is empty. Also added a warning banner if data seems stale. Resolved on Apr 4.
+* Severity – Critical/High/Medium/Low
+c. What do you plan to do next week?
+Story/Task ID
+Description
+Estimated Time
+Dependency (Story or Task Id)
+Comments
+US-51
+Rebuild the Power Automate Flows for the new two-flow architecture and run the first end-to-end live submission test. Done = full submission from Step 1 through document upload creates a complete SharePoint record with all files attached.
+5 hrs
+US-48, US-49
+Critical path for Wednesday UAT
+US-52
+Add the missing form fields (Gender, Training Area, Job Category) to Step 1/Step 2 HTML and Flow A payload, pending Miss Lama's confirmation. Done = fields added and data flows through to SharePoint columns.
+3 hrs
+US-41
+Conditional on client decision
+US-53
+Support Wednesday UAT session by monitoring browser dev tools and flow run history during tester sessions, capturing failure states and patching same-day. Done = zero unresolved critical bugs after UAT.
+3 hrs
+US-51
+Real-time debugging support
+Total Time
+
+11 hrs
+
+
+
+Team Member 3 Name: Abdallah Almana (Team Lead + Documentation)
+a. What did you do last week?
+Story/Task ID
+Description
+Estimated Time
+Actual Time
+Accomplishments with link to evidence in Appendix
+Status (Started/ Ongoing/ Completed)
+US-55
+Gap analysis on SharePoint field mapping: compared the client's original Excel column structure against the live SharePoint list schema and the current portal form fields. Identified ~6 fields in the live list not yet collected by the portal, and ~5 internal workflow columns from the Excel that dont exist in SharePoint yet (Assigned To, Medical Status, Site Access, Extension Dates, Handled By).
+5 hrs
+5 hrs
+Gap analysis document complete with field-by-field mapping table. See Appendix: Evidence Screenshot (US-55).
+Completed
+US-56
+Rebuilt the SharePoint list column schema based on the gap analysis and the sample Excel sheet. New optimized schema includes 16 columns: Title, FullName, Mobile, Email, PassportNumber, QID, Nationality, InstitutionName, ExperienceLevel, YearsOfExperience, Source, AvailableFrom, AvailableTo, ReferenceCode (unique), ApprovalStage (default: New Application), DocumentsFolder (auto-populated by Flow B).
+5 hrs
+6 hrs
+SharePoint list schema rebuilt with 16 columns. See Appendix: Evidence Screenshot (US-56).
+Completed
+US-57
+Preparing the UAT testing package for delivery Wednesday. Includes: test cases covering happy path (Student, Fresh Graduate, Professional tracks), edge cases (missing required documents, session expiry, invalid file types, oversized files), field mapping reference table (Excel to Portal Form to SharePoint column), and the Powerflow Walkthrough for client IT team.
+4 hrs
+4 hrs
+UAT package 80% complete, finalizing test case scripts.
+Ongoing
+Total Time
+
+14 hrs
+15 hrs
+
+
+
+b. What were/are your blockers/challenges
+List any blockers and the mitigation strategies.
+Story/Task ID
+Blocker Description
+Severity*
+Mitigation Strategy & Expected Resolution Date
+US-55
+The client's Excel tracker has inconsistent column naming conventions (some abbreviated, some full names) making it difficult to create a clean 1:1 mapping without client confirmation
+Medium
+Created a best-effort mapping and flagged ambiguous columns for Lama's confirmation during UAT session. Expected resolution: Apr 9.
+US-57
+UAT test cases for the new two-flow upload architecture could not be written until Sulaiyman finished the rebuild, causing a dependency bottleneck mid-sprint
+Low
+Wrote all form-level test cases first, then added upload-specific cases once Flow A/B were functional. Resolved on Apr 4.
+* Severity – Critical/High/Medium/Low
+c. What do you plan to do next week?
+Story/Task ID
+Description
+Estimated Time
+Dependency (Story or Task Id)
+Comments
+US-58
+Deliver the UAT testing package to HMC by Wednesday. Final package includes: full test case scripts (happy path + edge cases for all 3 applicant types), field mapping reference table (Excel to Portal Form to SharePoint), and Powerflow Walkthrough for client IT. Done = package sent to HMC with walkthrough instructions.
+4 hrs
+US-57
+Primary deliverable
+US-59
+Add 5 internal-only SharePoint columns based on Excel gap analysis (Assigned To, Medical Status, Site Access, Extension Dates, Handled By) so L&D has a familiar tracking structure from day one. Done = columns added, visible in list view, not shown in portal form.
+3 hrs
+US-55, US-56
+Internal workflow columns
+US-60
+Begin technical handoff document: architecture overview, data model diagram, flow descriptions (Flow A, Flow B, approval flow), permission structure, and troubleshooting guide. Done = first complete draft of handoff doc.
+4 hrs
+All
+2 sprints remaining to finalize
+US-61
+Trello board update: move Sprint 7 completed cards, create Sprint 8 cards, update burndown. Done = Trello current with evidence.
+1 hr
+
+Weekly maintenance
+Total Time
+
+12 hrs
+
+
+
+3. Risks (Short & Long Term) (to be filled in by Team Lead)
+Short-term: The Power Platform trial environment has been extended, but the remaining development window is tight with 3 sprints left in the semester. The core portal architecture is now sound after the rebuild, but the Power Automate flows need to be rebuilt to match the new two-flow structure before Wednesday's UAT delivery. If the flows are not ready in time, we will demo the portal front-end and test flows separately. Mitigation: Sulaiyman is prioritizing Flow A and Flow B rebuild as the first task this week.
+Medium-term: There are approximately 6 fields in the SharePoint list that are required by HR but not yet asked in the portal form. We need Miss Lama's decision on whether these go into the form now or are deferred to Phase 2. If they go in now, it adds development time but ensures data completeness. If deferred, L&D staff will need to manually populate those columns post-submission. Mitigation: this is the top agenda item for Wednesday's UAT session.
+Long-term: With 3 reports remaining, the handoff documentation and training materials need to be completed in parallel with remaining development. The biggest post-semester risk remains the absence of internal HMC knowledge for troubleshooting or updating Power Automate flows after the team departs. Mitigation: Abdallah is building the Powerflow Walkthrough specifically so HMC IT can reconstruct the flows independently if needed.
+4. Team Reflection (Retrospective) (to be filled in by Team Lead)
+What went well overall: The decision to prioritize correctness over speed paid off. The two structural problems (multi-page form losing data on errors, monolithic upload payload hitting the 2MB limit) would have caused real failures in production. By fixing them now rather than during UAT, we avoided a situation where testers would have seen broken submissions and lost confidence in the system. Sulaiyman's two-flow architecture is significantly more robust, with each file upload being independent and retriable. Kate's visual redesign gives the portal a professional look that matches HMC's brand. Abdallah's gap analysis caught the SharePoint schema mismatch before it became a UAT problem. The team is well-positioned for Wednesday's full demo and UAT delivery.
+What didn't go well overall: (1) The architectural rebuild was necessary but it essentially meant redoing a significant portion of Sprint 6 and 7's work. The original 2-page form and monolithic upload were built too quickly without enough stress testing under realistic conditions (multiple files, slow connections, timeouts). We should have caught the 2MB payload limit and the data loss issue earlier with more thorough testing before the demo. (2) There is still an unresolved field alignment question with the client, with ~6 fields that exist in the database but arent collected by the portal yet. This should have been identified and raised earlier in the project. (3) The dependency between Sulaiyman's flow rebuild and Abdallah's test case writing caused a mid-sprint bottleneck where Abdallah could not finalize upload test cases until the new architecture was complete.
+Improvements for next sprint: (1) Resolve the field alignment question with Miss Lama as the first priority in Wednesday's UAT session. (2) Run a full end-to-end submission test before sharing anything with the client. (3) Start handoff documentation in parallel rather than waiting for all development to be complete. (4) Each team member will do a stress test of their component (form navigation, file uploads, SharePoint data integrity) before Wednesday.
+5. Community Partner Relationship (to be filled in by Client Liaison)
+We have been in active async communication with HMC throughout this sprint via WhatsApp and email. The team shared the Phase 1 Alignment presentation with Miss Aisha earlier, and Sulaiyman's session with Miss Lama continues to guide our scope decisions. The major upcoming touchpoint is this Wednesday (April 9), where we will deliver a full live demo of the redesigned portal to HMC and hand over the UAT testing package for their independent testing. Kate is leading the session and coordinating with Miss Lama on who from the L&D team will participate as testers. The demo will cover the complete 3-step applicant flow, document upload with per-file validation, and the SharePoint data pipeline. We will also use this session to resolve the field alignment question (6 fields that are in the database but not yet collected by the portal). After the demo, HMC will have access to test the solution on their own and provide a final round of feedback before we move into handoff. Relationship quality: 5/5. HMC engagement remains strong and the Wednesday session is the most important client touchpoint remaining in the project.
+Note: This is strictly confidential - no information provided here will be shared with community partners.
+Appendix
+All links, attachments and evidence screenshots to support the Sprint report filled in by all team members.
+Trello timeline screenshot:
+
+Link to Trello Burndown Chart:
+[To be inserted before submission]
+URL to the team's community partner meeting notes:
+[To be inserted before submission]
+Evidence Screenshot (US-40a) - Step 1: Personal Information:
+
+Evidence Screenshot (US-40b) - Step 2: Professional & Training Details:
+
+Evidence Screenshot (US-40c) - Step 3: Documents & Submit:
+
+Evidence Screenshot (US-49a) - File Upload Confirmation (per-file success indicator):
+
+Evidence Screenshot (US-49b/US-50) - Required Document Validation Modal:
+
+Evidence Screenshot (US-55/US-56) - Rebuilt SharePoint List Column Schema:
+
+GitHub commits (if applicable): N/A - Power Platform development (no Git repo). Code tracked via Power Pages source control and VS Code project exports.
